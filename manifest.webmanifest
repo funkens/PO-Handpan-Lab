@@ -1,0 +1,13 @@
+{
+  "name": "手碟練習室 · G Kurd 九音",
+  "short_name": "手碟練習室",
+  "lang": "zh-Hant-TW",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "background_color": "#0a1b26",
+  "theme_color": "#091821",
+  "icons": [
+    {"src":"./icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

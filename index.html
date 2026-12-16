@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#091821">
+  <title>手碟練習室 · G Kurd 九音</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="icon" href="./pan.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <canvas id="lake" aria-hidden="true"></canvas>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></symbol>
+    <symbol id="metro" viewBox="0 0 24 24"><path d="M15 6l-1-3h-4L4 21h16l-3-9M7 16h10M12 16l9-12m-5 3 3 2"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7.5 5v14m9-14v14"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 .7 6M3 4v6h6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="music" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></symbol>
+  </svg>
+  <header>
+    <h1><img src="./pan.svg" width="44" height="44" alt="">手碟練習室</h1>
+    <nav>
+      <button id="learn"><svg><use href="#book"/></svg>手敲入門</button>
+      <button id="setup"><svg><use href="#tune"/></svg>音位校對</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="instrument" aria-label="G Kurd 九音手碟">
+      <div class="instrument-label">G KURD <span id="offline" role="status">九音手碟</span></div>
+      <div id="pan" aria-describedby="status"><div class="shell"></div></div>
+      <button id="status"><svg><use href="#info"/></svg><span></span></button>
+    </section>
+
+    <section class="player" aria-label="節奏練習">
+      <button id="choose" aria-haspopup="dialog">
+        <span><svg><use href="#music"/></svg>練習 <b id="number"></b></span>
+        <span>切換練習<svg><use href="#down"/></svg></span>
+      </button>
+      <h2 id="title"></h2>
+      <p id="hint"></p>
+      <div id="beats" aria-label="每格一拍"></div>
+      <div class="tempo">
+        <label for="bpm"><svg><use href="#metro"/></svg><output for="bpm">60</output> BPM</label>
+        <button id="slower" aria-label="慢 5 BPM">−</button>
+        <input type="range" id="bpm" min="50" max="100" value="60" aria-label="每分鐘拍數">
+        <button id="faster" aria-label="快 5 BPM">+</button>
+      </div>
+      <div class="options">
+        <label><input type="checkbox" id="click" checked>節拍器</label>
+        <label><input type="checkbox" id="demo" checked>示範音色</label>
+      </div>
+      <div class="actions">
+        <button class="primary" id="start"><svg><use href="#play"/></svg><span>開始練習</span></button>
+        <button id="replay" aria-label="從頭重播" title="從頭重播"><svg><use href="#again"/></svg></button>
+      </div>
+      <p id="error" role="alert"></p>
+    </section>
+  </main>
+
+  <dialog id="lessons" aria-labelledby="lessonTitle">
+    <h2 id="lessonTitle">選擇練習</h2>
+    <div id="list"></div>
+    <p>每格一拍，四拍一行，循環播放。關掉示範音色，就能自己敲。</p>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">手敲入門</h2>
+    <p>聲音悶悶的嗎？先用一根手指，試試縮短接觸時間。</p>
+    <div class="drawing" aria-hidden="true">
+      <svg viewBox="0 0 300 92">
+        <defs>
+          <g id="finger"><path d="M-26-32Q-1-24 7-14L14 1C18 13 6 16 1 6L-6-4Q-11-10-29-12Z"/><path d="M-6-4l6-4M5 7q9 3 6-4L9 0"/></g>
+          <g id="surface"><path d="M-41 83q41-14 82 0m-78 4q37-12 74 0"/></g>
+        </defs>
+        <use href="#surface" x="50"/><use href="#surface" x="150"/><use href="#surface" x="250"/>
+        <use href="#finger" x="44" y="39"/><use href="#finger" x="143" y="64"/><use href="#finger" x="239" y="35"/>
+        <path d="M76 34v25l-5-6m5 6 5-6M129 59l6 6m38-15-4 9m13 1-8 6M271 60V29l-6 6m6-6 6 6"/>
+      </svg>
+      <div><span>放鬆</span><span>輕點</span><span>回彈</span></div>
+    </div>
+    <ol>
+      <li>肩膀、手腕和手指放鬆，先選一個音區。</li>
+      <li>用指腹靠近指尖的地方輕點，碰到就彈開，別壓住碟面。</li>
+      <li>敲一下，等尾音散開。換個落點再試，不必用力，也別用硬物敲。</li>
+    </ol>
+    <p>點畫面上的音區可試聽合成示範音。大字是音名，小字是級數。校對前只跟著拍子和左右手練習。</p>
+    <p>想離線練習？用 Safari 分享到主畫面，保持連網，從主畫面打開一次，等到「離線就緒」再斷網。若清除網站資料，請連網重新開啟。</p>
+    <button class="primary" id="try">試試單音練習</button>
+  </dialog>
+  <dialog id="calibrate" aria-labelledby="calTitle">
+    <h2 id="calTitle">音位校對</h2>
+    <form id="mapping">
+      <p>先請持有正面照片的人指定朝向。以靠自己這邊為 6 點，記下辨認方向的特徵。</p>
+      <label for="direction">照片中哪個特徵在 6 點鐘？</label>
+      <input id="direction" required maxlength="30" autocomplete="off" placeholder="確認後再填寫">
+      <p>保持朝向，從中央開始逐一敲響，等尾音散開，用調音器看清音名與八度再選。每個音只用一次。</p>
+      <div id="fields"></div>
+      <label class="confirm"><input id="verified" type="checkbox" required>已對照照片朝向，逐一確認全部九音</label>
+      <p id="feedback" role="alert"></p>
+      <button class="primary" type="submit">儲存在這台裝置</button>
+      <button type="button" id="reset">清除設定，回到示意圖</button>
+    </form>
+  </dialog>
+  <template id="dismiss"><button class="dismiss" aria-label="關閉"><svg><use href="#close"/></svg></button></template>
+</body>
+</html>
