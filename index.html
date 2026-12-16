@@ -29,7 +29,7 @@
   <header>
     <h1><img src="./pan.svg" width="44" height="44" alt="">手碟練習室</h1>
     <nav>
-      <button id="learn"><svg><use href="#book"/></svg>手敲入門</button>
+      <button id="learn" aria-haspopup="dialog"><svg><use href="#play"/></svg>手敲教學</button>
       <button id="setup"><svg><use href="#tune"/></svg>音位校對</button>
     </nav>
   </header>
@@ -73,9 +73,28 @@
     <p>每格一拍，四拍一行，循環播放。關掉示範音色，就能自己敲。</p>
   </dialog>
   <dialog id="guide" aria-labelledby="guideTitle">
-    <h2 id="guideTitle">手敲入門</h2>
-    <p>聲音悶悶的嗎？先用一根手指，試試縮短接觸時間。</p>
-    <div class="drawing" aria-hidden="true">
+    <h2 id="guideTitle">手敲教學 <small>真人示範</small></h2>
+    <div id="course" role="group" aria-label="選擇步驟"></div>
+    <h3 id="stepTitle" aria-live="polite"></h3>
+    <a id="film" rel="noopener noreferrer" target="_blank">
+      <svg aria-hidden="true"><use href="#play"/></svg>
+      <span><strong id="watch"></strong><small id="source"></small></span>
+      <span aria-hidden="true">↗</span>
+    </a>
+    <small id="filmNote">影片需連網。</small>
+    <div id="landing" class="drawing">
+      <svg viewBox="0 0 310 98" role="img" aria-label="放大一個外圈音區，先試凹點旁的平面">
+        <defs>
+          <radialGradient id="field"><stop stop-color="#ffe6ad"/><stop offset=".84" stop-color="#d29b54"/><stop offset="1" stop-color="#936332"/></radialGradient>
+        </defs>
+        <ellipse cx="90" cy="49" rx="75" ry="41" fill="url(#field)" stroke="#ffdc97"/>
+        <ellipse cx="90" cy="49" rx="26" ry="20" fill="#9b693e" stroke="#745031"/>
+        <circle cx="134" cy="49" r="9" fill="#173445" stroke="#fff"/>
+        <path d="M134 49l40-24h18M94 58l80 18h18"/>
+        <g fill="currentColor" stroke="none" font-size="16"><text x="200" y="31">先試這裡</text><text x="200" y="82">中央凹點</text></g>
+      </svg>
+    </div>
+    <div id="bounce" class="drawing" aria-hidden="true">
       <svg viewBox="0 0 300 92">
         <defs>
           <g id="finger"><path d="M-26-32Q-1-24 7-14L14 1C18 13 6 16 1 6L-6-4Q-11-10-29-12Z"/><path d="M-6-4l6-4M5 7q9 3 6-4L9 0"/></g>
@@ -87,14 +106,30 @@
       </svg>
       <div><span>放鬆</span><span>輕點</span><span>回彈</span></div>
     </div>
-    <ol>
-      <li>肩膀、手腕和手指放鬆，先選一個音區。</li>
-      <li>用指腹靠近指尖的地方輕點，碰到就彈開，別壓住碟面。</li>
-      <li>敲一下，等尾音散開。換個落點再試，不必用力，也別用硬物敲。</li>
-    </ol>
-    <p>點畫面上的音區可試聽合成示範音。大字是音名，小字是級數。校對前只跟著拍子和左右手練習。</p>
-    <p>想離線練習？用 Safari 分享到主畫面，保持連網，從主畫面打開一次，等到「離線就緒」再斷網。若清除網站資料，請連網重新開啟。</p>
-    <button class="primary" id="try">試試單音練習</button>
+    <ol id="instructions"></ol>
+    <div id="listen">
+      <button id="dry"><svg><use href="#wave"/></svg>聽短音</button>
+      <button id="ring"><svg><use href="#wave"/></svg>聽尾音</button>
+      <small>合成對照 · 只比長短，不必敲出相同音高。</small>
+      <span id="listenError" role="alert"></span>
+    </div>
+    <div id="goal"></div>
+    <details id="help">
+      <summary>敲不出聲音？試試這幾招</summary>
+      <div id="symptoms" role="group" aria-label="選出你聽到的情況">
+        <button>沒聲音</button><button>只有嗒聲</button><button>忽大忽小</button>
+      </div>
+      <p id="advice" aria-live="polite"></p>
+      <p>別用硬物或加重力道。換幾個音區仍沒改善，可以請老師當面看一次手勢、試敲同一面手碟。</p>
+    </details>
+    <button class="primary" id="nextStep"></button>
+    <button id="try"></button>
+    <details>
+      <summary>怎麼跟拍或離線練習？</summary>
+      <p>點音區可試聽合成音。大字是音名，小字是級數。校對前先看拍格與左右手，別照示意圖找位置。</p>
+      <p>想離線練習？用 Safari 分享到主畫面，連網從圖示重開，等到「離線就緒」再斷網。若清除網站資料，請連網重開。</p>
+      <p>圖文、合成對照和練習都在裝置上。真人影片需連網，點選才會開啟 YouTube。</p>
+    </details>
   </dialog>
   <dialog id="calibrate" aria-labelledby="calTitle">
     <h2 id="calTitle">音位校對</h2>

@@ -212,3 +212,43 @@ select {
   .pad.lit:after {animation:pulse .44s ease-out}
   @keyframes pulse {from {transform:scale(.88)} 40% {transform:scale(1.09)} to {transform:scale(1)}}
 }
+
+/* 真人示範與分步練習 */
+#guide h2 {margin-bottom:14px}
+#guideTitle small {font-size:14px; color:var(--gold); letter-spacing:1px}
+#guide h3 {font-size:22px; margin:18px 0 12px; line-height:1.4}
+#course,#symptoms,#listen {display:flex; gap:5px}
+#course button,#symptoms button,#listen button,#try {
+  flex:1; border:1px solid var(--line); border-radius:11px; font-size:15px;
+  color:var(--teal); background:#ffffff05
+}
+#course [aria-pressed=true],#symptoms [aria-pressed=true] {background:var(--teal); color:#092528; font-weight:700}
+#film {display:flex; align-items:center; gap:12px; padding:12px; background:#244453; color:var(--text); text-decoration:none; border-radius:15px}
+#film svg {width:38px; height:38px; padding:9px; border-radius:50%; background:var(--gold); color:#2f210e; flex:none}
+#film span:last-child {margin-left:auto; color:var(--gold)}
+#film small,#filmNote,#listen small {display:block; color:var(--muted); line-height:1.45; margin-top:3px; font-size:13px}
+#filmNote {margin:6px 0 13px}
+#landing {padding:0}
+#landing svg {display:block; max-height:100px}
+#guide ol {margin:12px 0; line-height:1.55}
+#guide li {margin:6px 0}
+#listen {flex-wrap:wrap; margin:12px 0}
+#listen small {width:100%}
+#listen[hidden] {display:none}
+#listenError {color:#ffc5ab}
+#goal {color:var(--gold); border-left:3px solid; padding-left:12px; margin:12px 0}
+#guide summary {cursor:pointer; padding:11px 0; color:var(--teal)}
+#guide details p {margin:9px 0; font-size:15px}
+#guide #advice {color:var(--text)}
+#nextStep {margin:8px 0; font-size:17px; letter-spacing:0}
+#try {width:100%; color:var(--text); margin-bottom:4px}
+@media(max-width:390px) {
+  #course {gap:3px}
+  #course button {font-size:13px}
+  #guide {padding:18px 14px}
+  #guide .dismiss {top:10px}
+  #film {padding:10px; gap:8px}
+}
+
+#film:not([href]) {opacity:.72}
+#film:not([href]) span:last-child {display:none}

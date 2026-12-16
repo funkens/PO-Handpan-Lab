@@ -172,7 +172,152 @@ function openPanel(id) {
 }
 $('learn').onclick = () => openPanel('guide')
 $('choose').onclick = () => openPanel('lessons')
-$('try').onclick = () => { choose(0); $('guide').close() }
+// 教學只記住上次看的步驟。影片由使用者點選後在 YouTube 開啟。
+const videoSources = {
+  'AS TEMAN': 'https://www.youtube.com/watch?v=hcdRDxY5_z8&t=',
+  '瀧月堂': 'https://www.youtube.com/watch?v=O7NsS5D08dw&t='
+}
+const course = [
+  {
+    name: '落點', title: '先找一個會響的地方',
+    film: ['AS TEMAN', 541, '看食指落在哪裡'],
+    steps: ['把手碟放穩，肩膀放鬆。挑一個手伸得到的外圈音區，先不管音名。', '在小凹點旁的平面，用食指靠近指尖的指腹輕點就離開。稍微移一點，再敲一次。'],
+    goal: '哪個位置的聲音留得比較久？記住那一點。',
+    next: '找到落點了，練回彈', lesson: 0
+  },
+  {
+    name: '回彈', title: '碰一下，手就離開',
+    film: ['瀧月堂', 76, '看手指怎麼快速離開'],
+    steps: ['手腕放鬆，其他手指懸空。想像碰到一滴水，指腹一碰就彈開。', '同一點敲兩次，中間等聲音散開。第二次試著更快離開，不必更用力。'],
+    goal: '手已經離開，聲音還在嗎？很小聲也算。',
+    next: '聽到尾音了，練單音', lesson: 0
+  },
+  {
+    name: '單音', title: '把同一個音敲穩',
+    film: ['AS TEMAN', 496, '看放鬆和抬手的差別'],
+    steps: ['回到剛才的落點。右手敲一下，心裡數「二、三、四」，再敲下一下。', '慢慢做三輪。每次從相近的高度落下，聽聽三次的尾音。'],
+    goal: '能重複敲出尾音，就試試下面的單音練習。跟不上時，先隔一拍再敲。',
+    next: '單音穩了，換手試試', lesson: 0
+  },
+  {
+    name: '換手', title: '讓兩手輪流說話',
+    film: ['AS TEMAN', 466, '看兩手放在同一音區'],
+    steps: ['找兩手都碰得到的音區。先右手兩下，再左手兩下，讓每一下都響完。', '慢慢數「右、左、右、左」。如果左手比較小聲，試著把右手放輕。'],
+    goal: '四下聽起來差不多大聲，再換第二個音。',
+    next: '試試兩個音的小旋律', lesson: 1
+  },
+  {
+    name: '旋律', title: '用兩個音，敲一句話',
+    film: ['AS TEMAN', 616, '看雙手怎麼移到別的音區'],
+    steps: ['挑一個低音、一個高音。先分開試敲，再慢慢敲「低、高、低、休」。', '休的那一拍，兩手都離開，聽最後一個音。再試著把這四拍接起來。'],
+    goal: '熟悉後，在「切換練習」裡接著玩「湖面漣漪」和「月光小調」。',
+    next: '練習「兩音對話」 · 50 BPM', lesson: 3
+  }
+]
+const advice = [
+  '先讓另一隻手離開碟面。換到好伸手的外圈音區，在凹點旁換兩個落點，各輕敲一下。也可以換中指試試。',
+  '保留同一個落點，縮短碰到碟面的時間。讓指腹先碰到，指甲和手掌都別碰到。停一下，聽有沒有小小的尾音。',
+  '先用同一隻手，固定落點和起手高度，每一下都等聲音散開。找到舒服的力道後再練換手。'
+]
+const courseKey = 'po-handpan-lab.guide.v1'
+let step = 0
+try {
+  const last = Number(localStorage.getItem(courseKey))
+  if (Number.isInteger(last) && course[last]) step = last
+} catch { /* 無法儲存時，仍可在本頁切換 */ }
+
+function showAdvice(index) {
+  $('advice').textContent = advice[index]
+  Array.from($('symptoms').children).forEach((item, i) => item.setAttribute('aria-pressed', i === index))
+}
+Array.from($('symptoms').children).forEach((item, i) => item.onclick = () => showAdvice(i))
+
+function renderFilm([author, seconds, focus]) {
+  const time = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
+  if (navigator.onLine) {
+    $('film').href = videoSources[author] + seconds + 's'
+    $('filmNote').textContent = '連網看約 20 秒就暫停，回來試敲。只看手勢，別照影片編號找音。'
+  } else {
+    $('film').removeAttribute('href')
+    $('filmNote').textContent = '目前離線，連網後可看影片。先照下方步驟試試。'
+  }
+  $('watch').textContent = focus
+  $('source').textContent = author + ' · YouTube ' + time + ' 起'
+}
+for (const event of ['offline','online']) window.addEventListener(event, () => renderFilm(course[step].film))
+
+function renderStep() {
+  const unit = course[step]
+  renderFilm(unit.film)
+  $('stepTitle').textContent = unit.title
+  Array.from($('course').children).forEach((item, i) => item.setAttribute('aria-pressed', i === step))
+  $('landing').hidden = step !== 0
+  $('bounce').hidden = step !== 1
+  $('listen').hidden = step > 1
+  $('listenError').textContent = ''
+  $('instructions').replaceChildren(...unit.steps.map(text => {
+    const li = document.createElement('li')
+    li.textContent = text
+    return li
+  }))
+  $('goal').textContent = unit.goal
+  $('help').open = false
+  showAdvice(0)
+  $('nextStep').textContent = unit.next
+  $('try').textContent = step === course.length - 1 ? '回到第一步' : '練習「' + lessons[unit.lesson].title + '」 · 50 BPM'
+  $('guide').scrollTop = 0
+}
+
+function changeStep(index) {
+  step = index
+  try { localStorage.setItem(courseKey, String(step)) } catch { /* 記憶體內仍可使用 */ }
+  renderStep()
+  $('course').children[step].focus({ preventScroll: true })
+}
+
+course.forEach(({name}, i) => {
+  const button = document.createElement('button')
+  button.textContent = (i + 1) + ' ' + name
+  button.onclick = () => changeStep(i)
+  $('course').append(button)
+})
+$('nextStep').onclick = () => step === course.length - 1 ? practiceStep() : changeStep(step + 1)
+$('try').onclick = () => step === course.length - 1 ? changeStep(0) : practiceStep()
+function practiceStep() {
+  choose(course[step].lesson)
+  $('bpm').value = 50
+  tempo()
+  $('guide').close()
+  if (!mapping) $('hint').textContent = step === 4 ? '照低、高、低、休練習，不必對照示意位置。' : '先敲你找到的音區，只跟拍子和左右手。'
+  $('start').focus()
+}
+let sampleBus
+function quietSample() {
+  if (!sampleBus) return
+  const old = sampleBus
+  sampleBus = null
+  old.gain.setTargetAtTime(0, old.context.currentTime, 0.005)
+  setTimeout(() => old.disconnect(), 50)
+}
+$('guide').addEventListener('close', quietSample)
+$('film').addEventListener('click', quietSample)
+for (const id of ['dry', 'ring']) {
+  $(id).onclick = async () => {
+    try {
+      const ctx = await unlock()
+      if (!$('guide').open) return
+      quietSample()
+      sampleBus = ctx.createGain()
+      sampleBus.connect(ctx.output)
+      strike(sampleBus, ctx.currentTime, midi[1], id === 'dry')
+      $('listenError').textContent = ''
+    } catch {
+      $('listenError').textContent = '無法播放，請用 Safari 開啟後再試。'
+    }
+  }
+}
+renderStep()
+
 
 const selects = places.map((place, pos) => {
   const label = document.createElement('label')

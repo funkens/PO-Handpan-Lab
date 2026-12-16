@@ -1,7 +1,7 @@
 // 儲存整份版本。新版本等舊頁面都關閉後才接手，避免一場練習混用兩版。
 const base = self.registration.scope
 const prefix = 'handpan:' + base + ':'
-const cacheName = prefix + '546881b40a6e'
+const cacheName = prefix + 'a1f23693c02f'
 const files = ['index.html', 'style.css', 'app.js', 'lake.js', 'audio.js', 'pan.svg', 'manifest.webmanifest', 'icon.png']
 const urls = files.map(file => new URL(file, base).href)
 

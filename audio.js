@@ -12,9 +12,9 @@ function partial(bus, at, hz, amplitude, decay) {
   osc.stop(at + decay)
 }
 
-export function strike(bus, at, midi) {
+export function strike(bus, at, midi, damped = false) {
   const hz = 440 * 2 ** ((midi - 69) / 12)
-  const sustain = 2.9 * (300 / hz) ** 0.35
+  const sustain = damped ? 0.13 : 2.9 * (300 / hz) ** 0.35
   partial(bus, at, hz, 0.26, sustain)
   partial(bus, at, hz * 1.002, 0.048, sustain * 0.8)
   partial(bus, at, hz * 2.003, 0.11, sustain * 0.62)
